@@ -1,0 +1,37 @@
+<div class="backdrop" (click)="onClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <h1>Add Task</h1>
+    <form (ngSubmit)="onSubmit()">
+      <div class="input-sec col">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          name="title"
+          id="title"
+          placeholder="Task Title (eg. Walk the dog)"
+          [(ngModel)]="enteredTitle"
+        />
+      </div>
+
+      <div class="input-sec col">
+        <label for="due-date">Due Date</label>
+        <input type="date" name="due-date" id="due-date" [(ngModel)]="enteredDate" />
+      </div>
+
+      <div class="input-sec col">
+        <label for="summary">Summary</label>
+        <textarea
+          rows="4"
+          cols="4"
+          placeholder="Describe the task"
+          name="summary-textarea"
+          [(ngModel)]="enteredSummary"
+        ></textarea>
+      </div>
+      <div class="row gap-5">
+        <button type="button" class="btn secondary" (click)="onClose()">Cancel</button>
+        <button type="submit" class="btn primary">Add</button>
+      </div>
+    </form>
+  </div>
+</div>

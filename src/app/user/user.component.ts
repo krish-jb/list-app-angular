@@ -1,24 +1,23 @@
-import { Component } from '@angular/core';
-import { DUMMY_USERS } from '../dummy-user';
-
-const randIdx = Math.floor(Math.random() * DUMMY_USERS.length);
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { User } from './User.model';
+import { Card } from '../shared/card/card';
 
 @Component({
   selector: 'app-user',
   standalone: true,
   templateUrl: './user.component.html',
   styleUrl: './user.component.css',
+  imports: [Card],
 })
 export class UserComponent {
-  private index = 0;
-  selectedUser = DUMMY_USERS[this.index];
+  @Input({ required: true }) user!: User;
+  @Input({ required: true }) selected!: boolean;
+  @Output() select = new EventEmitter<string>();
 
   get imagePath() {
-    return `assets/users/${this.selectedUser.avatar}`;
+    return `assets/users/${this.user.avatar}`;
   }
-
-  onProfileClick() {
-    this.index = (this.index + 1) % DUMMY_USERS.length;
-    this.selectedUser = DUMMY_USERS[this.index];
+  onSelectUser() {
+    this.select.emit(this.user.id);
   }
 }

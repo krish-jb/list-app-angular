@@ -1,4 +1,6 @@
-export const DUMMY_USERS = [
+import { User } from "./user/User.model";
+
+export const DUMMY_USERS: User[] = [
   {
     id: 'u1',
     name: 'Jasmine Washington',
@@ -30,3 +32,4 @@ export const DUMMY_USERS = [
     avatar: 'user-6.jpg',
   },
 ];
+
